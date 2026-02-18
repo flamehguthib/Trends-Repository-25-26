@@ -110,36 +110,72 @@
         <br>
         Number of clicks: <label id="num_of_clicks">0</label>
         <br>
-        <button id="click" onclick="add_click()"><b>Click me to increment!</b></button>
+        <button id="click" onclick="add_click()"><b>Click me to gain clicks!</b></button>
         <br>
         <br>
         Upgrade your clicks!
+        <br>
         Click Power: <label id="click_power">1</label>
+        <br>
         Cost: <label id="cost">10</label>
         <br>
         <button id="upg_click" onclick="upgrade_click()"><b>Upgrade Click</b></button>
+        <br>
+        <br>
+        Autoclicker here OwO
+        <br>
+        Autoclicker: <label id="autoclicker_count">0</label>
+        <br>
+        Autoclicker Cost: <label id="autoclicker_cost">100</label>
+        <br>
+        <button id="auto_click" onclick="add_auto_clicker()"><b>Buy Autoclicker</b></button>
     </div>
 </body>
 <script>
 let count = 0;
 let clickpower = 1;
 let upgrade_cost = 10;
+let auto_clicker_num = 0;
+let auto_clicker_cost = 100;
 
 function add_click(){
     count = count + clickpower;
-    document.getElementById("num_of_clicks").innerHTML = count;
+    document.getElementById("num_of_clicks").innerHTML = count.toFixed(2);
 };
 
 function upgrade_click(){
-    if (count == upgrade_cost){
+    if (count >= upgrade_cost){
         count -= upgrade_cost;
         clickpower = clickpower + 1;
         upgrade_cost = upgrade_cost * 1.2;
         document.getElementById("click_power").innerHTML = clickpower;
-        document.getElementById("cost").innerHTML = upgrade_cost;
-        document.getElementById("num_of_clicks").innerHTML = count;
+        document.getElementById("cost").innerHTML = upgrade_cost.toFixed(2);
+        document.getElementById("num_of_clicks").innerHTML = count.toFixed(2);
     }
 }
+function auto_clicker(){
+    if (auto_clicker_num >= 1){
+        count = count + auto_clicker_num * clickpower;
+        document.getElementById("num_of_clicks").innerHTML = count.toFixed(2);
+    }
+};
+
+function add_auto_clicker(){
+    if (count >= auto_clicker_cost){
+        count -= auto_clicker_cost;
+        auto_clicker_num += 1;
+        auto_clicker_cost *= 2;
+        document.getElementById("autoclicker_count").innerHTML = auto_clicker_num;
+        document.getElementById("autoclicker_cost").innerHTML = auto_clicker_cost.toFixed(2);
+        document.getElementById("num_of_clicks").innerHTML = count.toFixed(2);
+    }
+}
+
+window.setInterval(function(){
+    auto_clicker();
+},1000)
+
+
 
 </script>
 </html>
