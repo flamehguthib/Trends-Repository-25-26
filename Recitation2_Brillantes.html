@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Ultimate College Life Webpage</title>
+<style>
+    a {
+        color: white;
+    }
+    body {
+        background-color: #222;
+        color: white;
+    }
+    .profile_pic {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+    }
+    h1 {
+        font-size: 50px;
+        text-align: center;
+        margin: auto;
+        padding: 10px;
+    }
+
+    .aboutme {
+        font-size: 24px;
+    }
+    .profile {
+        margin: auto;
+        text-align: center;
+    }
+    .musthaves {
+        font-size: 24px;
+    }
+    .dailyroutine{
+        font-size: 24px;
+    }
+    .hobbies {
+        font-size: 24px;
+    }
+    .add_info{
+        font-size: 24px;
+    }
+    .incrementalgame{
+        font-size: 24px;
+    }
+</style>
+</head>
+<body>
+    <header>
+    <h1>My Ultimate College Life Webpage</h1>
+    <div class="profile">
+    <img src="nokotan.jpg" class="profile_pic">
+    <h2>Naz Renfred A. Brillantes</h2>
+    <a href="#incrementalgame">Click to go to Nokotan Clicker Game!</a>
+    </header>
+    
+    <hr>
+    <div class="aboutme">
+    <h2>About me!</h2>
+    <p>
+        Hello! I'm Naz and I am currently a 2nd year computer science student in Ateneo de Naga.
+        <br>
+        I am an easy going person and I take interest in learning algorithms :3. 
+        <br>
+        There are a lot 
+        of things to learn in computer science and I do hope that I will learn all of them 0w0.
+    </p>
+    </div>
+    <hr>
+
+    <div class="musthaves">
+        <h2>College must haves!</h2>
+        <ul>
+        <li>Gaming Laptop with 64GB ram and 1 Petabytes of SSD</li>
+        <li>Camarines Sur</li>
+        <li>Pen and a yellow pad</li>
+        <li>Rosary</li>
+        </ul>
+    </div>
+    <hr>
+    <div class="dailyroutine" id="dailyroutine">
+        <h2>Daily Routine</h2>
+        <ul>
+        <li>Morning: Eat breakfast and go to school</li>
+        <li>Afternoon: Eat lunch and study :3</li>
+        <li>Evening: Eat dinner, play games and sleep OwO</li>
+        </ul>
+    </div>
+    <hr>
+    <div class="hobbies" id="hobbies">
+        <h2>Hobbies</h2>
+        <ul>
+        <li>Playing games!</li>
+        <li>Watching anime <img src="nokotan.jpg", width="24px", height="24px"></li>
+        <li>Programming :3</li>
+        <li>Watching Bogosort sort 67 elements until it finishes 0///0</li>
+        </ul>
+    </div>
+    <hr>
+    <div class="add_info">
+        <h2>Work Experience</h2>
+        <p>Completed 180 hours On-The-Job Training at Casureco II</p>
+    </div>
+    <hr>
+    <div class="incrementalgame" id="incrementalgame">
+        <img src="nokotan_2.jpg" height="100px" width="200px">
+        <br>
+        <i>Nokotan Clicker Game</i>
+        <br>
+        Number of clicks: <label id="num_of_clicks">0</label>
+        <br>
+        <button id="click" onclick="add_click()"><b>Click me to increment!</b></button>
+        <br>
+        <br>
+        Upgrade your clicks!
+        Click Power: <label id="click_power">1</label>
+        Cost: <label id="cost">10</label>
+        <br>
+        <button id="upg_click" onclick="upgrade_click()"><b>Upgrade Click</b></button>
+    </div>
+</body>
+<script>
+let count = 0;
+let clickpower = 1;
+let upgrade_cost = 10;
+
+function add_click(){
+    count = count + clickpower;
+    document.getElementById("num_of_clicks").innerHTML = count;
+};
+
+function upgrade_click(){
+    if (count == upgrade_cost){
+        count -= upgrade_cost;
+        clickpower = clickpower + 1;
+        upgrade_cost = upgrade_cost * 1.2;
+        document.getElementById("click_power").innerHTML = clickpower;
+        document.getElementById("cost").innerHTML = upgrade_cost;
+        document.getElementById("num_of_clicks").innerHTML = count;
+    }
+}
+
+</script>
+</html>
